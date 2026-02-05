@@ -1,29 +1,33 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import { defineConfig, globalIgnores } from 'eslint/config'
+import js from "@eslint/js"
+import globals from "globals"
+import reactHooks from "eslint-plugin-react-hooks"
+import reactRefresh from "eslint-plugin-react-refresh"
+import { defineConfig, globalIgnores } from "eslint/config"
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(["dist"]),
   {
-    files: ['**/*.{js,jsx}'],
+    // .js 와 .jsx 파일만 검사 대상
+    files: ["**/*.{js,jsx}"],
+
+    // 추천 설정들 적용
     extends: [
-      js.configs.recommended,
-      reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite,
+      js.configs.recommended, // 기본 JavaScript 추천 규칙
+      reactHooks.configs.flat.recommended, // React Hooks 규칙 (useState, useEffect 등)
+      reactRefresh.configs.vite, // Vite에서 React Fast Refresh 잘 되게 하는 규칙
     ],
     languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
+      ecmaVersion: 2020, // ES2020 문법 지원
+      globals: globals.browser, // 브라우저 환경 전역 변수 허용
       parserOptions: {
-        ecmaVersion: 'latest',
-        ecmaFeatures: { jsx: true },
-        sourceType: 'module',
+        ecmaVersion: "latest", // 최신 JS 문법 사용
+        ecmaFeatures: { jsx: true }, // JSX 문법 지원
+        sourceType: "module", // import/export 사용 (module 방식)
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // 사용 안 하는 변수는 에러로 표시 (단, 대문자나 _로 시작하는 건 무시 → React 컴포넌트 등)
+      "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
     },
   },
 ])
